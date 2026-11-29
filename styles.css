@@ -24,8 +24,10 @@
   --sel-bg: #1e2a44;
   --name-from: #173aa8;
   --name-to: #2f7dff;
-  --glow: rgba(36, 83, 224, 0.11);
-  --glow-2: rgba(0, 170, 230, 0.08);
+  --glow: rgba(36, 83, 224, 0.16);
+  --glow-2: rgba(0, 170, 230, 0.14);
+  --glow-3: rgba(124, 92, 255, 0.1);
+  --spot: rgba(36, 83, 224, 0.07);
   --dot: rgba(36, 83, 224, 0.13);
   --card: linear-gradient(180deg, #ffffff, #f8faff);
   --card-shadow: 0 1px 2px rgba(13, 21, 38, 0.04), 0 10px 26px -18px rgba(13, 21, 38, 0.22);
@@ -58,8 +60,10 @@
   --sel-bg: #33467a;
   --name-from: #eef2fb;
   --name-to: #82a8ff;
-  --glow: rgba(70, 110, 255, 0.2);
-  --glow-2: rgba(0, 170, 230, 0.1);
+  --glow: rgba(70, 110, 255, 0.24);
+  --glow-2: rgba(0, 170, 230, 0.13);
+  --glow-3: rgba(140, 100, 255, 0.14);
+  --spot: rgba(130, 168, 255, 0.09);
   --dot: rgba(130, 168, 255, 0.1);
   --card: linear-gradient(180deg, #111830, #0e1529);
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px -18px rgba(0, 0, 0, 0.7);
@@ -78,15 +82,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Two faint glows at the top of the page; they scroll away with the content. */
+/* The glows at the top of the page are the .decor layer (section 12). */
 body {
   position: relative;
   margin: 0;
-  background:
-    radial-gradient(900px 420px at 12% -120px, var(--glow), transparent 70%),
-    radial-gradient(700px 360px at 95% -80px, var(--glow-2), transparent 70%),
-    var(--bg);
-  background-repeat: no-repeat;
+  background: var(--bg);
   color: var(--text-2);
   font-family: var(--font);
   font-size: 16px;
@@ -278,25 +278,8 @@ code {
 
 /* ---------- 4. Panels & block headings ---------- */
 
-.panel {
-  animation: fade 0.28s var(--ease) both;
-}
-
 html.js .panel[hidden] {
   display: none;
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .panel {
-    animation: none;
-  }
 }
 
 .block {
@@ -807,6 +790,329 @@ html.js .panel[hidden] {
   border-radius: 3px;
 }
 
+/* ---------- 12. Decoration & motion ---------- */
+
+/* Three soft colour glows drifting slowly behind the top of the page, under
+   the dot grid. Plain radial gradients rather than blur filters, so they cost
+   almost nothing to animate. */
+.decor {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 680px;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 640px;
+  height: 520px;
+  left: -160px;
+  top: -260px;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  animation: drift-1 24s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 560px;
+  height: 460px;
+  right: -140px;
+  top: -220px;
+  background: radial-gradient(closest-side, var(--glow-2), transparent);
+  animation: drift-2 28s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 460px;
+  height: 400px;
+  left: 38%;
+  top: -60px;
+  background: radial-gradient(closest-side, var(--glow-3), transparent);
+  animation: drift-3 32s ease-in-out infinite alternate;
+}
+
+@keyframes drift-1 {
+  to {
+    transform: translate(140px, 80px) scale(1.15);
+  }
+}
+
+@keyframes drift-2 {
+  to {
+    transform: translate(-160px, 100px) scale(0.9);
+  }
+}
+
+@keyframes drift-3 {
+  to {
+    transform: translate(-120px, -40px) scale(1.2);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+
+/* Sidebar comes in once on load: photo, name, then links. */
+.profile > * {
+  animation: rise 0.6s var(--ease) both;
+}
+
+.profile > .avatar {
+  animation-name: pop;
+}
+
+.profile > :nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.profile > :nth-child(3) {
+  animation-delay: 180ms;
+}
+
+/* Each time a tab opens, its sections come in one after another. --d is
+   inherited, so the bar in front of each heading can start a beat later. */
+.panel > * {
+  animation: rise 0.55s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.panel > :nth-child(2) { --d: 70ms; }
+.panel > :nth-child(3) { --d: 140ms; }
+.panel > :nth-child(4) { --d: 210ms; }
+.panel > :nth-child(5) { --d: 280ms; }
+.panel > :nth-child(n + 6) { --d: 350ms; }
+
+.block-h::before,
+.panel-h::before {
+  transform-origin: left center;
+  animation: grow 0.6s var(--ease) both;
+  animation-delay: calc(var(--d, 0ms) + 200ms);
+}
+
+/* Avatar: a soft coloured shadow, and a small tilt on hover. */
+.avatar {
+  box-shadow: 0 14px 34px -16px var(--accent);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.avatar:hover {
+  transform: scale(1.04) rotate(-2.5deg);
+  box-shadow: 0 18px 40px -16px var(--accent);
+}
+
+/* The name's gradient slides slowly across the letters. */
+.profile-name {
+  background-image: linear-gradient(90deg, var(--name-from), var(--name-to), var(--name-from));
+  background-size: 200% auto;
+  animation-name: rise, shimmer;
+  animation-duration: 0.6s, 9s;
+  animation-timing-function: var(--ease), linear;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none;
+}
+
+.profile-links svg {
+  transition: opacity 0.15s var(--ease), transform 0.25s var(--ease);
+}
+
+.profile-links a:hover svg {
+  transform: translateY(-1px) scale(1.14);
+}
+
+/* Tabs: one pill (added by script.js) slides to whichever tab is open. Without
+   the script, the active tab keeps its own background as before. */
+.tabs {
+  position: relative;
+}
+
+.tab-ink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--accent), var(--name-to));
+  box-shadow: 0 6px 16px -8px var(--accent);
+  pointer-events: none;
+}
+
+.tabs.ink-ready .tab-ink {
+  transition: transform 0.38s var(--ease), width 0.38s var(--ease);
+}
+
+.tabs.has-ink a {
+  position: relative;
+  z-index: 1;
+}
+
+.tabs.has-ink a.is-active {
+  background: transparent;
+}
+
+/* Whichever theme icon is showing turns in when it appears. */
+.theme-btn svg {
+  animation: spin-in 0.45s var(--ease);
+}
+
+/* Recently: the line draws down, entries follow it, and the newest dot pings. */
+.news-list::before {
+  transform-origin: top;
+  animation: draw 1s var(--ease) both;
+  animation-delay: calc(var(--d, 0ms) + 150ms);
+}
+
+.news-list li {
+  animation: rise 0.5s var(--ease) both;
+  animation-delay: calc(var(--d, 0ms) + 250ms + var(--i, 0) * 110ms);
+}
+
+.news-list li:nth-child(2) { --i: 1; }
+.news-list li:nth-child(3) { --i: 2; }
+.news-list li:nth-child(4) { --i: 3; }
+.news-list li:nth-child(n + 5) { --i: 4; }
+
+.news-list li:first-child::after {
+  content: "";
+  position: absolute;
+  left: -24.5px;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) 1.2s infinite;
+}
+
+/* Paper cards: a soft light follows the pointer, and the figure zooms a touch.
+   isolation lets the light sit above the card's background but under its text. */
+.pub {
+  position: relative;
+  isolation: isolate;
+}
+
+.pub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.pub:hover::before {
+  opacity: 1;
+}
+
+.pub-fig img {
+  transition: transform 0.45s var(--ease);
+}
+
+.pub:hover .pub-fig img {
+  transform: scale(1.035);
+}
+
+/* Cards and experience rows rise in as they scroll into view. script.js adds
+   these classes only when it can watch the scroll, so nothing stays hidden. */
+.will-reveal:not(.is-in) {
+  opacity: 0;
+}
+
+.will-reveal.is-in {
+  animation: rise 0.6s var(--ease) backwards;
+}
+
+/* Links in running text get an underline that sweeps in from the left. */
+.lead a,
+.row .adv a,
+.pub-meta a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: color 0.15s var(--ease), background-size 0.3s var(--ease);
+}
+
+.lead a:hover,
+.row .adv a:hover,
+.pub-meta a:hover {
+  text-decoration: none;
+  background-size: 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .avatar:hover,
+  .pub:hover,
+  .pub:hover .pub-fig img {
+    transform: none;
+  }
+}
+
 /* ---------- 11. Small screens ---------- */
 
 @media (max-width: 640px) {
@@ -902,8 +1208,19 @@ html.js .panel[hidden] {
   .topbar,
   .edit-hotzone,
   .site-footer,
-  .profile-links {
+  .profile-links,
+  .decor {
     display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  .will-reveal {
+    opacity: 1 !important;
   }
 
   .layout {

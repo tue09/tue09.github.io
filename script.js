@@ -54,6 +54,34 @@
 
   let current = "home";
 
+  // One pill behind the tabs that slides to whichever tab is open.
+  const tabsNav = document.getElementById("tabs");
+  let ink = null;
+
+  if (tabsNav && tabLinks.length) {
+    ink = document.createElement("span");
+    ink.className = "tab-ink";
+    ink.setAttribute("aria-hidden", "true");
+    tabsNav.prepend(ink);
+    tabsNav.classList.add("has-ink");
+  }
+
+  function placeInk() {
+    if (!ink) return;
+    const active = tabLinks.find((link) => link.dataset.tabLink === current);
+    if (!active) return;
+    ink.style.width = `${active.offsetWidth}px`;
+    ink.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+
+  // Re-measure without the slide (first paint, web fonts arriving, resizes).
+  function placeInkInstantly() {
+    if (!ink) return;
+    tabsNav.classList.remove("ink-ready");
+    placeInk();
+    requestAnimationFrame(() => requestAnimationFrame(() => tabsNav.classList.add("ink-ready")));
+  }
+
   // Anything unrecognised (e.g. the #main skip link) leaves the current tab alone.
   function tabFromHash() {
     const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
@@ -81,12 +109,21 @@
     });
 
     document.title = name === "home" ? "Tue Le" : `Tue Le · ${name}`;
+    placeInk();
   }
 
   const toTop = () => window.scrollTo({ top: 0, behavior: "auto" });
 
   if (panels.length) {
     showTab(tabFromHash());
+    placeInkInstantly();
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInkInstantly);
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(placeInkInstantly, 120);
+    });
 
     // A panel id doubles as its anchor, so the browser would otherwise scroll the
     // header out of view when the page opens on (or navigates to) a deep link.
@@ -152,6 +189,49 @@
 
     slot.appendChild(copy);
   });
+
+  /* ---------- Scroll reveal and card light ---------- */
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Cards and rows start hidden only when we can tell they have scrolled in.
+  // Items in a hidden tab report in when that tab opens.
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const revealer = new IntersectionObserver(
+      (entries) => {
+        let order = 0;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const node = entry.target;
+          node.style.animationDelay = `${Math.min(order, 5) * 80}ms`;
+          node.classList.add("is-in");
+          order += 1;
+          revealer.unobserve(node);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px" }
+    );
+
+    document.querySelectorAll(".pub, .rows .row").forEach((node) => {
+      node.classList.add("will-reveal");
+      revealer.observe(node);
+    });
+  }
+
+  // A soft light under the pointer on each paper card (mouse and pen only).
+  if (!reduceMotion && window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener(
+      "pointermove",
+      (event) => {
+        const card = event.target instanceof Element ? event.target.closest(".pub") : null;
+        if (!card) return;
+        const box = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+        card.style.setProperty("--my", `${event.clientY - box.top}px`);
+      },
+      { passive: true }
+    );
+  }
 
   /* ---------- Publication abstracts ---------- */
 
@@ -273,6 +353,15 @@
       clone.setAttribute("data-edit-version", `${version}-export-${Date.now().toString(36)}`);
       clone.querySelectorAll("[contenteditable]").forEach((node) => node.setAttribute("contenteditable", "false"));
       clone.querySelectorAll("[data-tab]").forEach((node) => node.removeAttribute("hidden"));
+
+      // Drop what this script adds on load, so the exported page does not add it twice.
+      clone.querySelectorAll("[data-clone-of]").forEach((slot) => slot.replaceChildren());
+      clone.querySelectorAll(".tab-ink").forEach((node) => node.remove());
+      clone.querySelectorAll(".tabs").forEach((node) => node.classList.remove("has-ink", "ink-ready"));
+      clone.querySelectorAll(".will-reveal").forEach((node) => {
+        node.classList.remove("will-reveal", "is-in");
+        node.style.removeProperty("animation-delay");
+      });
 
       const status = clone.querySelector("#editStatus");
       if (status) status.textContent = "";
