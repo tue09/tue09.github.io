@@ -864,13 +864,6 @@ html.js .panel[hidden] {
   }
 }
 
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.86);
-  }
-}
-
 @keyframes grow {
   from {
     transform: scaleX(0);
@@ -907,13 +900,13 @@ html.js .panel[hidden] {
   }
 }
 
-/* Sidebar comes in once on load: photo, name, then links. */
+/* Sidebar name and links come in once on load. The photo stays still. */
 .profile > * {
   animation: rise 0.6s var(--ease) both;
 }
 
 .profile > .avatar {
-  animation-name: pop;
+  animation: none;
 }
 
 .profile > :nth-child(2) {
@@ -942,17 +935,6 @@ html.js .panel[hidden] {
   transform-origin: left center;
   animation: grow 0.6s var(--ease) both;
   animation-delay: calc(var(--d, 0ms) + 200ms);
-}
-
-/* Avatar: a soft coloured shadow, and a small tilt on hover. */
-.avatar {
-  box-shadow: 0 14px 34px -16px var(--accent);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-
-.avatar:hover {
-  transform: scale(1.04) rotate(-2.5deg);
-  box-shadow: 0 18px 40px -16px var(--accent);
 }
 
 /* The name's gradient slides slowly across the letters. */
@@ -1106,7 +1088,6 @@ html.js .panel[hidden] {
     transition-duration: 0.01ms !important;
   }
 
-  .avatar:hover,
   .pub:hover,
   .pub:hover .pub-fig img {
     transform: none;
