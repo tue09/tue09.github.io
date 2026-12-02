@@ -712,6 +712,19 @@ html.js .panel[hidden] {
   font-size: 14px;
 }
 
+/* Research topics under each job, as on the CV: label, then a muted list. */
+.row .topics {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.row .topics b {
+  font-weight: 600;
+  color: var(--text-2);
+}
+
 /* ---------- 9. Footer ---------- */
 
 .site-footer {
