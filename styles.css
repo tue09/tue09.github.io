@@ -427,6 +427,11 @@ html.js .panel[hidden] {
   font-size: 16.5px;
 }
 
+/* The address is plain text, not a mailto link, but keeps the link colour. */
+.contact .email {
+  color: var(--accent);
+}
+
 /* ---------- 6. Home: recently ---------- */
 
 .news-list {
