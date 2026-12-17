@@ -115,7 +115,7 @@
               </a>
             </li>
             <li>
-              <a href="assets/TueLe_resume.pdf?v=2026121701" target="_blank" rel="noopener">
+              <a href="assets/TueLe_resume.pdf?v=2026121702" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.625 1.5C4.58947 1.5 3.75 2.33947 3.75 3.375V20.625C3.75 21.6605 4.58947 22.5 5.625 22.5H18.375C19.4105 22.5 20.25 21.6605 20.25 20.625V12.75C20.25 10.6789 18.5711 9 16.5 9H14.625C13.5895 9 12.75 8.16053 12.75 7.125V5.25C12.75 3.17893 11.0711 1.5 9 1.5H5.625ZM7.5 15C7.5 14.5858 7.83579 14.25 8.25 14.25H15.75C16.1642 14.25 16.5 14.5858 16.5 15C16.5 15.4142 16.1642 15.75 15.75 15.75H8.25C7.83579 15.75 7.5 15.4142 7.5 15ZM8.25 17.25C7.83579 17.25 7.5 17.5858 7.5 18C7.5 18.4142 7.83579 18.75 8.25 18.75H12C12.4142 18.75 12.75 18.4142 12.75 18C12.75 17.5858 12.4142 17.25 12 17.25H8.25Z"/><path d="M12.9712 1.8159C13.768 2.73648 14.25 3.93695 14.25 5.25V7.125C14.25 7.33211 14.4179 7.5 14.625 7.5H16.5C17.8131 7.5 19.0135 7.98204 19.9341 8.77881C19.0462 5.37988 16.3701 2.70377 12.9712 1.8159Z"/></svg><span>CV</span>
               </a>
             </li>
@@ -161,6 +161,12 @@
                 <h2 class="block-h" id="news-h">Recently</h2>
                 <ul class="news-list">
                   <li>
+                    <span class="when">Dec '26</span>
+                    <span class="what" data-edit-id="news-7">
+                      Our paper on secure agentic coding, <b>FALCON</b>, was accepted to <b>ICLR 2027</b>.
+                    </span>
+                  </li>
+                  <li>
                     <span class="when">Sep '26</span>
                     <span class="what" data-edit-id="news-1">
                       I am applying to PhD programs this cycle. If our interests overlap, I would love to hear from you.
@@ -173,7 +179,7 @@
                     </span>
                   </li>
                   <li>
-                    <span class="when">Jul '25</span>
+                    <span class="when">Aug '25</span>
                     <span class="what" data-edit-id="news-5">
                       Graduated from <b>Hanoi University of Science and Technology</b> with a B.S. in Computer Science.
                     </span>
@@ -209,6 +215,46 @@
               <p class="panel-note"><b>*</b> denotes equal contribution. Click a title to read the abstract.</p>
 
               <ol class="pubs" id="pubList">
+                <li class="pub">
+                  <a class="pub-fig" href="assets/papers/falcon-full.webp?v=2" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+                    <img src="assets/papers/falcon.webp?v=2" alt="FALCON pipeline: an attacker writes proof-of-concept probes against the coding agent's patch, a faithfulness check keeps probes that call the real target, they run in a sandbox, and a verifier turns the traces into a secure or insecure verdict with evidence" loading="lazy" decoding="async" />
+                  </a>
+                  <div class="pub-body">
+                    <h3 class="pub-title">
+                      <button type="button" class="pub-toggle" aria-expanded="false" aria-controls="abs-falcon">
+                        <span class="chev" aria-hidden="true"></span>
+                        Secure Agentic Coding through Counterexample-Grounded Feedback
+                      </button>
+                    </h3>
+                    <div class="pub-abstract" id="abs-falcon" hidden>
+                      <p>
+                        As coding models and agent harnesses become more capable, reliable security verification is becoming
+                        a central bottleneck. Improving secure code generation requires a signal whose reported progress
+                        remains aligned with actual program behavior under optimization; otherwise, an optimizer can improve
+                        the signal's verdict without removing the underlying vulnerability. Existing model-based approaches
+                        require models to either infer program behavior from source code or specify correct outcomes for
+                        adversarial tests, placing substantial reasoning demands on the security signal. We introduce FALCON,
+                        a counterexample-grounded verification framework that separates attack exploration from behavioral
+                        verification and connects them through execution traces of the program under test. In test-time
+                        repair, FALCON yields substantially stronger held-out functional-security gains than alternative
+                        security signals across secure code generation benchmarks, while preserving or improving
+                        functionality. As an RL reward, FALCON also outperforms static-analysis and learned rewards on
+                        held-out functional-security, even when all policies successfully optimize their respective training
+                        rewards. Combining FALCON with either proxy reward further improves held-out performance, suggesting
+                        that execution-grounded feedback can mitigate reward overoptimization while preserving useful
+                        guidance from existing security signals.
+                      </p>
+                    </div>
+                    <p class="pub-authors">
+                      <b>Tue Le</b>, Anh Nguyen Hoang, Gabriel Sasseville, Doseok Jang, Pierre-Luc Bacon, Nghi D. Q. Bui
+                    </p>
+                    <p class="pub-meta">
+                      <span class="venue">ICLR 2027</span>
+                      <a href="https://arxiv.org/abs/2610.25916" target="_blank" rel="noopener">Paper</a>
+                      <a href="https://falcon-secure.github.io/" target="_blank" rel="noopener">Project Page</a>
+                    </p>
+                  </div>
+                </li>
                 <li class="pub">
                   <a class="pub-fig" href="assets/papers/swift-full.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
                     <img src="assets/papers/swift.webp" alt="Teacher and student tokens mapped to shared components, with each student token weighted by the difference in log-probabilities" loading="lazy" decoding="async" />
@@ -467,46 +513,6 @@
                     <p class="pub-meta">
                       <span class="venue venue-live">Preprint, 2026</span>
                       <a href="https://www.alphaxiv.org/abs/2611.reasoning-generalization-large-language-models" target="_blank" rel="noopener">Paper</a>
-                    </p>
-                  </div>
-                </li>
-                <li class="pub">
-                  <a class="pub-fig" href="assets/papers/falcon-full.webp?v=2" target="_blank" rel="noopener" aria-label="Open the full-size figure">
-                    <img src="assets/papers/falcon.webp?v=2" alt="FALCON pipeline: an attacker writes proof-of-concept probes against the coding agent's patch, a faithfulness check keeps probes that call the real target, they run in a sandbox, and a verifier turns the traces into a secure or insecure verdict with evidence" loading="lazy" decoding="async" />
-                  </a>
-                  <div class="pub-body">
-                    <h3 class="pub-title">
-                      <button type="button" class="pub-toggle" aria-expanded="false" aria-controls="abs-falcon">
-                        <span class="chev" aria-hidden="true"></span>
-                        Secure Agentic Coding through Counterexample-Grounded Feedback
-                      </button>
-                    </h3>
-                    <div class="pub-abstract" id="abs-falcon" hidden>
-                      <p>
-                        As coding models and agent harnesses become more capable, reliable security verification is becoming
-                        a central bottleneck. Improving secure code generation requires a signal whose reported progress
-                        remains aligned with actual program behavior under optimization; otherwise, an optimizer can improve
-                        the signal's verdict without removing the underlying vulnerability. Existing model-based approaches
-                        require models to either infer program behavior from source code or specify correct outcomes for
-                        adversarial tests, placing substantial reasoning demands on the security signal. We introduce FALCON,
-                        a counterexample-grounded verification framework that separates attack exploration from behavioral
-                        verification and connects them through execution traces of the program under test. In test-time
-                        repair, FALCON yields substantially stronger held-out functional-security gains than alternative
-                        security signals across secure code generation benchmarks, while preserving or improving
-                        functionality. As an RL reward, FALCON also outperforms static-analysis and learned rewards on
-                        held-out functional-security, even when all policies successfully optimize their respective training
-                        rewards. Combining FALCON with either proxy reward further improves held-out performance, suggesting
-                        that execution-grounded feedback can mitigate reward overoptimization while preserving useful
-                        guidance from existing security signals.
-                      </p>
-                    </div>
-                    <p class="pub-authors">
-                      <b>Tue Le</b>, Anh Nguyen Hoang, Gabriel Sasseville, Doseok Jang, Pierre-Luc Bacon, Nghi D. Q. Bui
-                    </p>
-                    <p class="pub-meta">
-                      <span class="venue venue-live">Preprint, 2026</span>
-                      <a href="https://arxiv.org/abs/2610.25916" target="_blank" rel="noopener">Paper</a>
-                      <a href="https://falcon-secure.github.io/" target="_blank" rel="noopener">Project Page</a>
                     </p>
                   </div>
                 </li>
