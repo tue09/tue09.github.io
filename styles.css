@@ -485,13 +485,15 @@ html.js .panel[hidden] {
   border-color: var(--text);
 }
 
-/* Paper figures are drawn on white, so the frame stays white in dark mode too.
+/* Paper figures are drawn on white, so the box stays white in dark mode too.
+   No frame at rest (the border is transparent, so the size is unchanged);
+   it turns orange on hover to show the figure opens full size.
    object-fit: contain keeps whole figures visible whatever their aspect ratio. */
 .pub-fig {
   display: block;
   aspect-ratio: 16 / 10;
   padding: 8px;
-  border: 1.5px solid var(--rule-2);
+  border: 1.5px solid transparent;
   background: #fff;
   overflow: hidden;
   transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
@@ -521,7 +523,7 @@ html.js .panel[hidden] {
 }
 
 .pub-fig-text:hover {
-  border-color: var(--rule-2);
+  border-color: transparent;
 }
 
 /* A title with no abstract behind it: plain text, aligned with the toggles. */
