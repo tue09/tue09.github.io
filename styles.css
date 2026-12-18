@@ -9,7 +9,8 @@
 /* --rule is the heavy black line (top bar, sidebar, footer); --rule-2 the
    light grey one (cards). Links are text-coloured with a blue underline.
    --blue is dark enough to be used for small text too (about 6:1 on white);
-   dark mode uses a lighter blue for the same reason. */
+   dark mode uses a lighter blue for the same reason. --blue-tag is a calmer
+   blue for the solid venue tags, where the bright one glares. */
 :root {
   --bg: #ffffff;
   --bg-soft: #f2f2f2;
@@ -21,6 +22,7 @@
   --accent: #0a0a0a;
   --on-accent: #ffffff;
   --blue: #0047ff;
+  --blue-tag: #2f4f9e;
   --blue-wash: rgba(0, 71, 255, 0.09);
   --sel-bg: #0047ff;
 
@@ -44,6 +46,7 @@
   --accent: #f5f5f5;
   --on-accent: #0b0b0b;
   --blue: #5b8cff;
+  --blue-tag: #7e9ad8;
   --blue-wash: rgba(91, 140, 255, 0.16);
   --sel-bg: #3a63e0;
 }
@@ -619,8 +622,8 @@ html.js .panel[hidden] {
 /* Blue = accepted / published; the preprint overrides to black below. */
 .venue {
   padding: 2px 8px;
-  border: 1.5px solid var(--blue);
-  background: var(--blue);
+  border: 1.5px solid var(--blue-tag);
+  background: var(--blue-tag);
   color: var(--bg);
   font-family: var(--font-mono);
   font-size: 11px;
