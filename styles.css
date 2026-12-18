@@ -616,11 +616,11 @@ html.js .panel[hidden] {
   font-size: 13.5px;
 }
 
-/* Black = accepted / published; the preprint overrides to blue below. */
+/* Blue = accepted / published; the preprint overrides to black below. */
 .venue {
   padding: 2px 8px;
-  border: 1.5px solid var(--text);
-  background: var(--text);
+  border: 1.5px solid var(--blue);
+  background: var(--blue);
   color: var(--bg);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -629,8 +629,8 @@ html.js .panel[hidden] {
 }
 
 .venue-live {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--text);
+  background: var(--text);
   color: var(--bg);
 }
 
