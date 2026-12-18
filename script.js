@@ -190,7 +190,7 @@
     slot.appendChild(copy);
   });
 
-  /* ---------- Scroll reveal and card light ---------- */
+  /* ---------- Scroll reveal ---------- */
 
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -216,21 +216,6 @@
       node.classList.add("will-reveal");
       revealer.observe(node);
     });
-  }
-
-  // A soft light under the pointer on each paper card (mouse and pen only).
-  if (!reduceMotion && window.matchMedia && window.matchMedia("(hover: hover)").matches) {
-    document.addEventListener(
-      "pointermove",
-      (event) => {
-        const card = event.target instanceof Element ? event.target.closest(".pub") : null;
-        if (!card) return;
-        const box = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${event.clientX - box.left}px`);
-        card.style.setProperty("--my", `${event.clientY - box.top}px`);
-      },
-      { passive: true }
-    );
   }
 
   /* ---------- Publication abstracts ---------- */

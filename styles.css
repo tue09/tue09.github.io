@@ -1,41 +1,33 @@
 /* ==========================================================================
    Tue Le — personal homepage
-   Cool white, cobalt accent, papers as cards, Space Grotesk for anything that names things.
+   Swiss: white page, black rules, one orange accent, papers as cards,
+   Inter Tight for anything that names things.
    ========================================================================== */
 
 /* ---------- 1. Tokens ---------- */
 
+/* --rule is the heavy black line (top bar, sidebar, footer); --rule-2 the
+   light grey one (cards, figure frames). Links are text-coloured with an
+   orange underline. --orange marks things; --orange-ink is the darker orange
+   used for small orange text, so it stays readable on white. */
 :root {
   --bg: #ffffff;
-  --bg-soft: #eceff8;
-  --text: #0d1526;
-  --text-2: #353f55;
-  --text-3: #5b6680;
-  --rule: #dbe1ef;
-  --rule-2: #b8c2d9;
-  --accent: #2453e0;
-  --accent-2: #19b8e8;
-  --accent-hover: #173aa8;
-  --accent-wash: rgba(36, 83, 224, 0.1);
-  --on-accent: #fff;
-  --chip: #e5eaf6;
-  --live: #9c4708;
-  --accepted: #0b6e41;
-  --sel-bg: #1e2a44;
-  --name-from: #173aa8;
-  --name-to: #2f7dff;
-  --glow: rgba(36, 83, 224, 0.16);
-  --glow-2: rgba(0, 170, 230, 0.14);
-  --glow-3: rgba(124, 92, 255, 0.1);
-  --spot: rgba(36, 83, 224, 0.07);
-  --dot: rgba(36, 83, 224, 0.13);
-  --card: linear-gradient(180deg, #ffffff, #f8faff);
-  --card-shadow: 0 1px 2px rgba(13, 21, 38, 0.04), 0 10px 26px -18px rgba(13, 21, 38, 0.22);
-  --card-shadow-hover: 0 16px 36px -20px rgba(36, 83, 224, 0.42);
+  --bg-soft: #f2f2f2;
+  --text: #0a0a0a;
+  --text-2: #262626;
+  --text-3: #6b6b6b;
+  --rule: #0a0a0a;
+  --rule-2: #dcdcdc;
+  --accent: #0a0a0a;
+  --on-accent: #ffffff;
+  --orange: #ff4f00;
+  --orange-ink: #d63f00;
+  --orange-wash: rgba(255, 79, 0, 0.1);
+  --sel-bg: #ff4f00;
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --shell: 1140px;
   --pad: clamp(20px, 5vw, 32px);
@@ -43,31 +35,19 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0b1020;
-  --bg-soft: #141b30;
-  --text: #eef2fb;
-  --text-2: #c3cbdd;
-  --text-3: #8f9ab3;
-  --rule: #1f2841;
-  --rule-2: #2f3a58;
-  --accent: #82a8ff;
-  --accent-hover: #aec6ff;
-  --accent-wash: rgba(130, 168, 255, 0.15);
-  --on-accent: #0b1020;
-  --chip: #182039;
-  --live: #f0b070;
-  --accepted: #62d39c;
-  --sel-bg: #33467a;
-  --name-from: #eef2fb;
-  --name-to: #82a8ff;
-  --glow: rgba(70, 110, 255, 0.24);
-  --glow-2: rgba(0, 170, 230, 0.13);
-  --glow-3: rgba(140, 100, 255, 0.14);
-  --spot: rgba(130, 168, 255, 0.09);
-  --dot: rgba(130, 168, 255, 0.1);
-  --card: linear-gradient(180deg, #111830, #0e1529);
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px -18px rgba(0, 0, 0, 0.7);
-  --card-shadow-hover: 0 16px 36px -20px rgba(130, 168, 255, 0.35);
+  --bg: #0b0b0b;
+  --bg-soft: #1a1a1a;
+  --text: #f5f5f5;
+  --text-2: #d4d4d4;
+  --text-3: #9a9a9a;
+  --rule: #f5f5f5;
+  --rule-2: #2c2c2c;
+  --accent: #f5f5f5;
+  --on-accent: #0b0b0b;
+  --orange: #ff6a26;
+  --orange-ink: #ff7a3d;
+  --orange-wash: rgba(255, 106, 38, 0.16);
+  --sel-bg: #ff6a26;
 }
 
 /* ---------- 2. Base ---------- */
@@ -82,7 +62,6 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* The glows at the top of the page are the .decor layer (section 12). */
 body {
   position: relative;
   margin: 0;
@@ -93,20 +72,6 @@ body {
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-/* A faint dot grid behind the top of the page that fades out going down. */
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 520px;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1.1px, transparent 1.6px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(#000, transparent);
-  mask-image: linear-gradient(#000, transparent);
 }
 
 h1,
@@ -133,14 +98,15 @@ ol {
 
 a {
   color: var(--accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
   transition: color 0.15s var(--ease);
 }
 
 a:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  color: var(--orange-ink);
 }
 
 sup {
@@ -152,19 +118,17 @@ code {
   font-family: var(--font-mono);
   font-size: 0.86em;
   padding: 2px 6px;
-  border-radius: 5px;
-  background: var(--chip);
+  background: var(--bg-soft);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
   border-radius: 3px;
 }
 
-/* Selection is a blue-black navy with white text; dark mode uses a lighter
-   navy so the highlight still stands off the near-black page. The two rules
-   stay separate because one unknown selector would invalidate the whole list. */
+/* Selection is orange with white text. The two rules stay separate because
+   one unknown selector would invalidate the whole list. */
 ::selection {
   background: var(--sel-bg);
   color: #fff;
@@ -217,8 +181,8 @@ code {
 
 .tabs a {
   padding: 6px 13px;
-  border-radius: 7px;
   color: var(--text-3);
+  text-decoration: none;
   font-family: var(--font-display);
   font-size: 14.5px;
   font-weight: 500;
@@ -245,7 +209,6 @@ code {
   height: 32px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 7px;
   background: transparent;
   color: var(--text-3);
   cursor: pointer;
@@ -282,6 +245,11 @@ html.js .panel[hidden] {
   display: none;
 }
 
+/* Section labels are numbered 01, 02, ... within each tab. */
+.panel {
+  counter-reset: sec;
+}
+
 .block {
   display: block;
   margin-top: 40px;
@@ -302,17 +270,18 @@ html.js .panel[hidden] {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text);
+  counter-increment: sec;
 }
 
 .block-h::before,
 .panel-h::before {
-  content: "";
-  width: 22px;
-  height: 3px;
+  content: counter(sec, decimal-leading-zero);
   flex: none;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--orange-ink);
 }
 
 .panel-h {
@@ -324,7 +293,7 @@ html.js .panel[hidden] {
 }
 
 .panel-note {
-  margin: -6px 0 16px 29px;
+  margin: -6px 0 16px 0;
   font-size: 13.5px;
   color: var(--text-3);
 }
@@ -370,12 +339,13 @@ html.js .panel[hidden] {
 .profile-name {
   margin: 16px 0 16px;
   font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  background: linear-gradient(90deg, var(--name-from), var(--name-to));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.profile-name::after {
+  content: ".";
+  color: var(--orange);
 }
 
 .profile-links {
@@ -391,9 +361,9 @@ html.js .panel[hidden] {
   gap: 10px;
   margin: 0 -8px;
   padding: 5px 8px;
-  border-radius: 6px;
   color: var(--text-2);
   font-size: 14px;
+  text-decoration: none;
   transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
 }
 
@@ -407,9 +377,8 @@ html.js .panel[hidden] {
 }
 
 .profile-links a:hover {
-  background: var(--accent-wash);
-  color: var(--accent);
-  text-decoration: none;
+  background: var(--orange-wash);
+  color: var(--orange-ink);
 }
 
 .profile-links a:hover svg {
@@ -427,9 +396,10 @@ html.js .panel[hidden] {
   font-size: 16.5px;
 }
 
-/* The address is plain text, not a mailto link, but keeps the link colour. */
+/* The address is plain text, not a mailto link, on an orange wash. */
 .contact .email {
-  color: var(--accent);
+  color: var(--text);
+  background: var(--orange-wash);
 }
 
 /* ---------- 6. Home: recently ---------- */
@@ -441,7 +411,7 @@ html.js .panel[hidden] {
   padding-left: 22px;
 }
 
-/* The timeline: a 2px line that runs from blue to cyan and fades out. */
+/* The timeline: a 2px black line that fades out at the bottom. */
 .news-list::before {
   content: "";
   position: absolute;
@@ -449,8 +419,7 @@ html.js .panel[hidden] {
   top: 4px;
   bottom: 4px;
   width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(var(--accent), var(--accent-2) 55%, transparent);
+  background: linear-gradient(var(--text), var(--text) 60%, transparent);
 }
 
 .news-list li {
@@ -469,14 +438,17 @@ html.js .panel[hidden] {
   top: 0.6em;
   width: 7px;
   height: 7px;
-  border-radius: 999px;
   background: var(--bg);
-  box-shadow: 0 0 0 2px var(--accent-2);
+  box-shadow: 0 0 0 2px var(--text);
 }
 
 .news-list li:first-child::before {
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-wash);
+  background: var(--orange);
+  box-shadow: 0 0 0 4px var(--orange-wash);
+}
+
+.news-list li:first-child .when {
+  color: var(--orange-ink);
 }
 
 .when {
@@ -497,30 +469,20 @@ html.js .panel[hidden] {
   gap: 16px;
 }
 
-/* Each paper is a card that lifts a little on hover. */
+/* Each paper is a flat, square card; its border turns black on hover. */
 .pub {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   padding: 16px 18px 16px 16px;
-  border: 1.5px solid var(--rule);
-  border-radius: 16px;
-  background: var(--card);
-  box-shadow: var(--card-shadow);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+  border: 1.5px solid var(--rule-2);
+  background: var(--bg);
+  transition: border-color 0.2s var(--ease);
 }
 
 .pub:hover {
-  transform: translateY(-2px);
-  border-color: var(--rule-2);
-  box-shadow: var(--card-shadow-hover);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pub:hover {
-    transform: none;
-  }
+  border-color: var(--text);
 }
 
 /* Paper figures are drawn on white, so the frame stays white in dark mode too.
@@ -530,7 +492,6 @@ html.js .panel[hidden] {
   aspect-ratio: 16 / 10;
   padding: 8px;
   border: 1.5px solid var(--rule-2);
-  border-radius: 10px;
   background: #fff;
   overflow: hidden;
   transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
@@ -544,8 +505,7 @@ html.js .panel[hidden] {
 }
 
 .pub-fig:hover {
-  border-color: var(--accent);
-  box-shadow: 0 8px 22px -14px rgba(0, 0, 0, 0.4);
+  border-color: var(--orange);
 }
 
 /* Stand-in for a paper with no public figure yet: the short name on the same
@@ -562,7 +522,6 @@ html.js .panel[hidden] {
 
 .pub-fig-text:hover {
   border-color: var(--rule-2);
-  box-shadow: none;
 }
 
 /* A title with no abstract behind it: plain text, aligned with the toggles. */
@@ -572,7 +531,7 @@ html.js .panel[hidden] {
 
 .pub-title {
   font-size: 15.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.42;
   letter-spacing: -0.008em;
 }
@@ -593,7 +552,7 @@ html.js .panel[hidden] {
 }
 
 .pub-toggle:hover {
-  color: var(--accent);
+  color: var(--orange-ink);
 }
 
 .chev {
@@ -609,7 +568,7 @@ html.js .panel[hidden] {
 }
 
 .pub-toggle:hover .chev {
-  border-color: var(--accent);
+  border-color: var(--orange-ink);
 }
 
 .pub-toggle[aria-expanded="true"] .chev {
@@ -625,7 +584,7 @@ html.js .panel[hidden] {
 
 .pub-abstract p {
   padding: 2px 0 2px 14px;
-  border-left: 3px solid var(--accent-wash);
+  border-left: 3px solid var(--orange);
 }
 
 .abs-note {
@@ -657,12 +616,12 @@ html.js .panel[hidden] {
   font-size: 13.5px;
 }
 
-/* Green = accepted / published; the preprint overrides to amber below. */
+/* Black = accepted / published; the preprint overrides to orange below. */
 .venue {
   padding: 2px 8px;
-  border: 1.5px solid currentColor;
-  border-radius: 5px;
-  color: var(--accepted);
+  border: 1.5px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.05em;
@@ -670,7 +629,9 @@ html.js .panel[hidden] {
 }
 
 .venue-live {
-  color: var(--live);
+  border-color: var(--orange-ink);
+  background: var(--orange-ink);
+  color: #fff;
 }
 
 
@@ -810,71 +771,6 @@ html.js .panel[hidden] {
 
 /* ---------- 12. Decoration & motion ---------- */
 
-/* Three soft colour glows drifting slowly behind the top of the page, under
-   the dot grid. Plain radial gradients rather than blur filters, so they cost
-   almost nothing to animate. */
-.decor {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 680px;
-  overflow: hidden;
-  z-index: -2;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent);
-  mask-image: linear-gradient(#000 45%, transparent);
-}
-
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.orb-1 {
-  width: 640px;
-  height: 520px;
-  left: -160px;
-  top: -260px;
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  animation: drift-1 24s ease-in-out infinite alternate;
-}
-
-.orb-2 {
-  width: 560px;
-  height: 460px;
-  right: -140px;
-  top: -220px;
-  background: radial-gradient(closest-side, var(--glow-2), transparent);
-  animation: drift-2 28s ease-in-out infinite alternate;
-}
-
-.orb-3 {
-  width: 460px;
-  height: 400px;
-  left: 38%;
-  top: -60px;
-  background: radial-gradient(closest-side, var(--glow-3), transparent);
-  animation: drift-3 32s ease-in-out infinite alternate;
-}
-
-@keyframes drift-1 {
-  to {
-    transform: translate(140px, 80px) scale(1.15);
-  }
-}
-
-@keyframes drift-2 {
-  to {
-    transform: translate(-160px, 100px) scale(0.9);
-  }
-}
-
-@keyframes drift-3 {
-  to {
-    transform: translate(-120px, -40px) scale(1.2);
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -882,9 +778,9 @@ html.js .panel[hidden] {
   }
 }
 
-@keyframes grow {
+@keyframes fade {
   from {
-    transform: scaleX(0);
+    opacity: 0;
   }
 }
 
@@ -899,15 +795,6 @@ html.js .panel[hidden] {
   100% {
     transform: scale(2.8);
     opacity: 0;
-  }
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 200% 50%;
   }
 }
 
@@ -950,20 +837,8 @@ html.js .panel[hidden] {
 
 .block-h::before,
 .panel-h::before {
-  transform-origin: left center;
-  animation: grow 0.6s var(--ease) both;
+  animation: fade 0.6s var(--ease) both;
   animation-delay: calc(var(--d, 0ms) + 200ms);
-}
-
-/* The name's gradient slides slowly across the letters. */
-.profile-name {
-  background-image: linear-gradient(90deg, var(--name-from), var(--name-to), var(--name-from));
-  background-size: 200% auto;
-  animation-name: rise, shimmer;
-  animation-duration: 0.6s, 9s;
-  animation-timing-function: var(--ease), linear;
-  animation-iteration-count: 1, infinite;
-  animation-fill-mode: both, none;
 }
 
 .profile-links svg {
@@ -986,9 +861,7 @@ html.js .panel[hidden] {
   top: 0;
   height: 100%;
   width: 0;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--accent), var(--name-to));
-  box-shadow: 0 6px 16px -8px var(--accent);
+  background: var(--accent);
   pointer-events: none;
 }
 
@@ -1034,34 +907,11 @@ html.js .panel[hidden] {
   top: 0.6em;
   width: 7px;
   height: 7px;
-  border-radius: 999px;
-  background: var(--accent);
+  background: var(--orange);
   animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) 1.2s infinite;
 }
 
-/* Paper cards: a soft light follows the pointer, and the figure zooms a touch.
-   isolation lets the light sit above the card's background but under its text. */
-.pub {
-  position: relative;
-  isolation: isolate;
-}
-
-.pub::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.3s var(--ease);
-  pointer-events: none;
-}
-
-.pub:hover::before {
-  opacity: 1;
-}
-
+/* Paper cards: the figure zooms a touch on hover. */
 .pub-fig img {
   transition: transform 0.45s var(--ease);
 }
@@ -1080,24 +930,6 @@ html.js .panel[hidden] {
   animation: rise 0.6s var(--ease) backwards;
 }
 
-/* Links in running text get an underline that sweeps in from the left. */
-.lead a,
-.row .adv a,
-.pub-meta a {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1.5px;
-  transition: color 0.15s var(--ease), background-size 0.3s var(--ease);
-}
-
-.lead a:hover,
-.row .adv a:hover,
-.pub-meta a:hover {
-  text-decoration: none;
-  background-size: 100% 1.5px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1106,7 +938,6 @@ html.js .panel[hidden] {
     transition-duration: 0.01ms !important;
   }
 
-  .pub:hover,
   .pub:hover .pub-fig img {
     transform: none;
   }
@@ -1194,12 +1025,11 @@ html.js .panel[hidden] {
     height: 31px;
     padding: 0 11px;
     border: 1.5px solid var(--rule-2);
-    border-radius: 8px;
     font-size: 13px;
   }
 
   .profile-links a:hover {
-    border-color: var(--accent);
+    border-color: var(--orange);
   }
 }
 
@@ -1207,8 +1037,7 @@ html.js .panel[hidden] {
   .topbar,
   .edit-hotzone,
   .site-footer,
-  .profile-links,
-  .decor {
+  .profile-links {
     display: none;
   }
 
