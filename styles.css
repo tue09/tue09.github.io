@@ -263,7 +263,7 @@ html.js .panel[hidden] {
 .block-h,
 .panel-h {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 11px;
   margin-bottom: 16px;
   font-family: var(--font-display);
@@ -287,6 +287,11 @@ html.js .panel[hidden] {
 
 .panel-h {
   margin-top: 42px;
+}
+
+/* Keeps the plural s of an acronym lowercase inside caps headings (LLMs). */
+.keep-case {
+  text-transform: none;
 }
 
 .panel > .panel-h:first-child {
