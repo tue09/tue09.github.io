@@ -584,6 +584,45 @@
                     </p>
                   </div>
                 </li>
+                <li class="pub">
+                  <a class="pub-fig" href="assets/papers/orthosam-full.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+                    <img src="assets/papers/orthosam.webp" alt="Training and test accuracy curves on Tiny-ImageNet with ResNet-50 for SGD, SAM and SAM variants; OrthoSAM, in red, has the highest test accuracy throughout training" loading="lazy" decoding="async" />
+                  </a>
+                  <div class="pub-body">
+                    <h3 class="pub-title">
+                      <button type="button" class="pub-toggle" aria-expanded="false" aria-controls="abs-orthosam">
+                        <span class="chev" aria-hidden="true"></span>
+                        OrthoSAM: Orthogonal Perturbations for Sharpness-Aware Minimization
+                      </button>
+                    </h3>
+                    <div class="pub-abstract" id="abs-orthosam" hidden>
+                      <p>
+                        Sharpness-Aware Minimization (SAM) improves generalization by minimizing the worst-case loss within
+                        a local neighborhood, encouraging the optimizer to find flatter minima. However, standard SAM treats
+                        neural network weights as flattened vectors and applies unconstrained perturbations in the Euclidean
+                        space, ignoring the intrinsic matrix structure of modern neural networks. As a result, the
+                        adversarial perturbation can become dominated by a few large singular directions, while other
+                        important directions receive much less attention. In this work, we propose OrthoSAM, a matrix-aware
+                        optimization method based on the idea that flatness should be explored more evenly across different
+                        directions. Instead of using unrestricted perturbations, OrthoSAM constrains perturbations to a
+                        structured manifold with orthogonality properties, reducing the imbalance caused by dominant
+                        singular values. This encourages a more uniform exploration of the local loss landscape across
+                        matrix directions. To make the method efficient in practice, we use the Newton&ndash;Schulz iteration
+                        to obtain approximately orthogonal perturbations without requiring expensive singular value
+                        decomposition (SVD). Extensive experiments on multiple architectures and datasets show that OrthoSAM
+                        consistently improves generalization and provides stronger robustness to label noise.
+                      </p>
+                    </div>
+                    <p class="pub-authors">
+                      Hoang Tran Vuong<sup>*</sup>, Minh-Phuc Truong<sup>*</sup>, <b>Tue Le</b>, Tuan Quang Dam,
+                      Son N. Tran, James Bailey, Trung Le
+                    </p>
+                    <p class="pub-meta">
+                      <span class="venue venue-live">Preprint, 2026</span>
+                      <a href="https://openreview.net/pdf?id=LIrNQycWFd" target="_blank" rel="noopener">Paper</a>
+                    </p>
+                  </div>
+                </li>
               </ol>
             </section>
 
